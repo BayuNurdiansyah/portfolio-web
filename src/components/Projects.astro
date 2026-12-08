@@ -1,0 +1,33 @@
+---
+import { projects } from '../data/projects';
+import { ui } from '../lib/ui';
+const label = { live: 'Live', completed: 'Completed', building: 'In progress', early: 'Early stage', 'case-study': 'Case study' };
+---
+<section class="band section" id="projects">
+  <div class="wrap">
+    <div class="head"><p>Things I have built</p><h2>Projects</h2></div>
+    <div class="projects">
+      {projects.map((p) => (
+        <article class:list={['card', 'project', `c-${p.color}`]}>
+          <div class="card-top">
+            <div><h3>{p.name}</h3><span>{p.context}</span></div>
+            <span class="status">{label[p.status]}</span>
+          </div>
+          <div class="card-body">
+            <p>{p.summary}</p>
+            <ul class="chips">{p.stack.map((t) => <li class="chip">{t}</li>)}</ul>
+            {(p.demo || p.source || p.video) ? (
+              <div class="actions">
+                {p.demo && <a class="btn" href={p.demo} target="_blank" rel="noopener">Open demo <Fragment set:html={ui.arrow} /></a>}
+                {p.video && <a class="btn lime" href={p.video} target="_blank" rel="noopener">Watch demo <Fragment set:html={ui.arrow} /></a>}
+                {p.source && <a class="btn ghost" href={p.source} target="_blank" rel="noopener">View source <Fragment set:html={ui.arrow} /></a>}
+              </div>
+            ) : (
+              <p class="note">{p.status === 'case-study' ? 'Walkthrough available on request.' : 'Demo coming once it ships.'}</p>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

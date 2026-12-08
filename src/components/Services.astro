@@ -1,0 +1,26 @@
+---
+import { services, process } from '../data/services';
+import { ui } from '../lib/ui';
+---
+<section id="services">
+  <div class="band white head-band"><div class="wrap head"><p>How I can help</p><h2>What I can do for you</h2></div></div>
+  <div class="band services">
+    <div class="wrap">
+      {services.map((s) => (
+        <article class:list={['service', `c-${s.color}`]}>
+          <span class="ico" set:html={ui[s.icon]}></span>
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+  <div class="band white">
+    <div class="wrap process-wrap">
+      <h3>How a freelance project runs</h3>
+      <ol class="process">
+        {process.map((p) => <li><b>{p.title}</b><span>{p.text}</span></li>)}
+      </ol>
+    </div>
+  </div>
+</section>

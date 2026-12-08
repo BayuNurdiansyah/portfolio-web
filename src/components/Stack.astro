@@ -1,0 +1,19 @@
+---
+import { stack } from '../data/stack';
+import { brandIcon } from '../lib/icons';
+---
+<section class="band section white" id="stack">
+  <div class="wrap">
+    <div class="head"><p>Tools I work with</p><h2>Skills and tech stack</h2></div>
+    {stack.map((g) => (
+      <div class:list={['stack-group', `c-${g.color}`]}>
+        <h3><i aria-hidden="true"></i>{g.group}</h3>
+        <ul class="tiles">
+          {g.items.map((it) => (
+            <li class="tile"><span class="logo" set:html={brandIcon(it.icon)}></span><span>{it.name}</span></li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>

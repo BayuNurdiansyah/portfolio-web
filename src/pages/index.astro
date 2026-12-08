@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Top from '../components/Top.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import About from '../components/About.astro';
+import Journey from '../components/Journey.astro';
+import ClientWork from '../components/ClientWork.astro';
+import Projects from '../components/Projects.astro';
+import Stack from '../components/Stack.astro';
+import Contact from '../components/Contact.astro';
+import { profile } from '../data/profile';
+import { ui } from '../lib/ui';
+---
+<Base>
+  <Top />
+  <main>
+    <Hero />
+    <Services />
+    <About />
+    <Journey />
+    <ClientWork />
+    <Projects />
+    <Stack />
+    <Contact />
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <div><b>{profile.shortName}</b><span>{profile.headline.join(' ')}</span></div>
+      <a class="to-top" href="#top" aria-label="Back to top" set:html={ui.up}></a>
+    </div>
+  </footer>
+</Base>

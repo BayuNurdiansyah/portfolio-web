@@ -1,0 +1,44 @@
+---
+import { profile } from '../data/profile';
+import { milestones } from '../data/experience';
+import { brandIcon } from '../lib/icons';
+const outer = 'M20 520V200A180 180 0 0 1 380 200V520Z';
+const mid = 'M44 520V200A156 156 0 0 1 356 200V520Z';
+const inner = 'M68 520V200A132 132 0 0 1 332 200V520Z';
+---
+<section class="band section" id="about">
+  <div class="wrap about">
+    <div class="arch">
+      <svg viewBox="0 0 400 520" role="img" aria-label={profile.photo ? profile.fullName : 'Photo placeholder'}>
+        <defs><clipPath id="arch-clip"><path d={inner} /></clipPath></defs>
+        <path d={outer} fill="#141414" transform="translate(14 6)" />
+        <path d={outer} fill="var(--purple)" stroke="#141414" stroke-width="4" />
+        <path d={mid} fill="var(--green)" stroke="#141414" stroke-width="4" />
+        <path d={inner} fill="var(--pink)" stroke="#141414" stroke-width="4" />
+        <g clip-path="url(#arch-clip)">
+          {profile.photo ? (
+            <image href={profile.photo} x="40" y="132" width="320" height="400" preserveAspectRatio="xMidYMin slice" style="filter:grayscale(1)" />
+          ) : (
+            <g>
+              <circle cx="200" cy="250" r="66" fill="#8a8782" />
+              <path d="M80 520C88 360 312 360 320 520Z" fill="#6a6763" />
+            </g>
+          )}
+        </g>
+        <path d={inner} fill="none" stroke="#141414" stroke-width="4" />
+      </svg>
+      <span class="st react-coin" aria-hidden="true" set:html={brandIcon('si:react', '#141414')}></span>
+      <span class="st ts-gem" aria-hidden="true" set:html={brandIcon('typescript')}></span>
+    </div>
+    <div class="about-text">
+      <div class="head" style="margin-bottom:1.25rem"><p>A little about me</p><h2>About me</h2></div>
+      {profile.about.map((p) => <p>{p}</p>)}
+      <div class="facts">
+        {profile.highlights.map((h) => <div class="fact"><b>{h.big}</b><span>{h.small}</span></div>)}
+      </div>
+      <ol class="years" aria-label="Milestones">
+        {milestones.map((m) => <li><span class="year">{m.year}</span><p>{m.text}</p></li>)}
+      </ol>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+---
+import { profile } from '../data/profile';
+import { ui } from '../lib/ui';
+const items = Array.from({ length: 12 });
+const links = [
+  ['#services', 'Services'], ['#about', 'About'], ['#experience', 'Experience'],
+  ['#client-work', 'Client work'], ['#projects', 'Projects'], ['#stack', 'Skills'],
+];
+---
+<div class="top">
+  <a class="marquee" href="#contact" aria-label={profile.marquee}>
+    <div class="marquee-track" aria-hidden="true">
+      {items.map(() => <span><Fragment set:html={ui.mail} />{profile.marquee}</span>)}
+    </div>
+  </a>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="#top">{profile.shortName}</a>
+      <nav class="links" aria-label="Main">
+        {links.map(([href, label]) => <a href={href}>{label}</a>)}
+      </nav>
+      <a class="hire" href="#contact">Hire me</a>
+      <button class="toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode">
+        <span class="i-moon" set:html={ui.moon}></span><span class="i-sun" set:html={ui.sun}></span>
+      </button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span class="i-menu" set:html={ui.menu}></span><span class="i-close" set:html={ui.close}></span>
+      </button>
+    </div>
+  </header>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
+    {links.map(([href, label]) => <a href={href}>{label}</a>)}
+    <a href="#contact">Contact</a>
+  </nav>
+</div>
+<script is:inline>
+  (() => {
+    const r = document.documentElement;
+    const btn = document.getElementById('theme-toggle');
+    const isDark = () => (r.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+    const label = () => btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+    label();
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
+    btn.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      r.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+
+    const menuBtn = document.getElementById('menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const setMenu = (open) => {
+      menu.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    menuBtn.addEventListener('click', () => setMenu(menu.hidden));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+    matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+  })();
+</script>

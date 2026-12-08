@@ -1,0 +1,42 @@
+---
+import { clientWork } from '../data/clientWork';
+import { ui } from '../lib/ui';
+---
+<section class="band section white" id="client-work">
+  <div class="wrap">
+    <div class="head">
+      <p>Freelance projects I have delivered</p>
+      <h2>Client work</h2>
+      <p class="lead">Real problems from real clients. Client names are hidden for privacy. Where there is a live demo, sign in with the demo account for each role and try it yourself.</p>
+    </div>
+    <div class="clients">
+      {clientWork.map((c) => (
+        <article class:list={['card', 'client', `c-${c.color}`]}>
+          <div class="card-top">
+            <div><h3>{c.name}</h3><span>{c.client}</span></div>
+            <span class="status">{c.kind}</span>
+          </div>
+          <div class="card-body">
+            <p class="problem"><b>The problem</b>{c.problem}</p>
+            <h4>What I built</h4>
+            <ul class="points">{c.built.map((b) => <li>{b}</li>)}</ul>
+            <ul class="chips">{c.stack.map((t) => <li class="chip">{t}</li>)}</ul>
+            {c.accounts && (
+              <div class="accounts">
+                <span class="acc-head"><Fragment set:html={ui.key} />Demo accounts</span>
+                {c.accounts.map((a) => <div><b>{a.role}</b><code>{a.login}</code></div>)}
+              </div>
+            )}
+            {c.demo ? (
+              <div class="actions">
+                <a class="btn" href={c.demo} target="_blank" rel="noopener">Try the demo <Fragment set:html={ui.arrow} /></a>
+              </div>
+            ) : (
+              <p class="note">{c.note}</p>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,58 @@
+---
+import { profile } from '../data/profile';
+import { ui } from '../lib/ui';
+import { brandIcon } from '../lib/icons';
+const burst = (cx: number, cy: number, n: number, ro: number, ri: number) => {
+  const p: string[] = [];
+  for (let i = 0; i < n * 2; i++) {
+    const r = i % 2 === 0 ? ro * (i % 4 === 0 ? 1 : 0.8) : ri;
+    const a = (Math.PI * i) / n - Math.PI / 2;
+    p.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+  }
+  return p.join(' ');
+};
+const frame = 'M135 200H385Q410 200 410 225V400L282 492Q260 506 238 492L110 400V225Q110 200 135 200Z';
+const star = burst(408, 452, 10, 64, 15);
+---
+<section class="band" id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="hello">Hi, my name is {profile.firstName}</p>
+      <h1>{profile.headline[0]} <span class="mark">{profile.headline[1]}</span></h1>
+      <p class="lede">{profile.bio}</p>
+      <div class="cta">
+        <a class="btn" href="#contact">Get in touch <Fragment set:html={ui.arrow} /></a>
+        <a class="btn ghost" href="#client-work">See my work</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <svg class="frame-art" viewBox="0 0 500 520" role="img" aria-label={profile.photo ? profile.fullName : 'Photo placeholder'}>
+        <defs>
+          <clipPath id="hero-clip"><path d={frame} /><rect x="128" y="20" width="264" height="200" /></clipPath>
+          <clipPath id="hero-lower"><rect x="0" y="235" width="500" height="300" /></clipPath>
+        </defs>
+        <path d="M378 121A70 70 0 1 1 420 253" fill="none" stroke="#141414" stroke-width="32" transform="translate(6 6)" />
+        <path d="M378 121A70 70 0 1 1 420 253" fill="none" stroke="#141414" stroke-width="32" />
+        <path d="M378 121A70 70 0 1 1 420 253" fill="none" stroke="var(--lime)" stroke-width="24" />
+        <path d={frame} fill="#141414" transform="translate(10 10)" />
+        <path d={frame} fill="var(--pink)" stroke="#141414" stroke-width="5" stroke-linejoin="round" />
+        <g clip-path="url(#hero-clip)">
+          {profile.photo ? (
+            <image class="person-img" href={profile.photo} x="90" y="80" width="340" height="425" preserveAspectRatio="xMidYMin slice" />
+          ) : (
+            <g class="person-img">
+              <circle cx="260" cy="175" r="72" fill="#8a8782" />
+              <path d="M130 510C140 320 380 320 390 510Z" fill="#6a6763" />
+            </g>
+          )}
+        </g>
+        <path d={frame} fill="none" stroke="#141414" stroke-width="5" stroke-linejoin="round" clip-path="url(#hero-lower)" />
+        <polygon points={star} fill="#141414" transform="translate(6 6)" />
+        <polygon points={star} fill="var(--lime)" stroke="#141414" stroke-width="3" stroke-linejoin="round" />
+      </svg>
+      <span class="st code-box" aria-hidden="true">&lt;/&gt;</span>
+      <span class="st tech-coin" aria-hidden="true" set:html={brandIcon('si:laravel', '#141414')}></span>
+      <span class="st free-tag"><Fragment set:html={ui.cursor} /><span>{profile.freelanceTag}</span></span>
+    </div>
+  </div>
+</section>

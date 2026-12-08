@@ -1,0 +1,89 @@
+---
+import { profile } from '../data/profile';
+import { ui } from '../lib/ui';
+import { brandIcon } from '../lib/icons';
+const types = [
+  'Web application', 'Mobile app (Android / iOS)', 'Website or company profile', 'Internal system or ERP',
+  'Bot or automation', 'IoT or device integration', 'API or backend service', 'Fix or improve an existing app',
+  'Mentoring or code review', 'Other',
+];
+---
+<section class="band section" id="contact">
+  <div class="wrap contact">
+    <div class="contact-info">
+      <h2>Tell me about your project</h2>
+      <p>Every good system starts with a clear problem. Share what you need and I will reply with questions or a rough estimate.</p>
+      <p>The form opens WhatsApp with your brief already filled in, so it reaches me directly.</p>
+      <p class="label">Email me at</p>
+      <a class="email" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <p class="label">Find me on</p>
+      <div class="socials">
+        <a href={profile.github} target="_blank" rel="noopener" aria-label="GitHub" set:html={brandIcon('si:github', 'currentColor')}></a>
+        <a href={profile.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" set:html={ui.linkedin}></a>
+        <a href={`https://wa.me/${profile.whatsapp}`} target="_blank" rel="noopener" aria-label="WhatsApp" set:html={brandIcon('si:whatsapp', 'currentColor')}></a>
+      </div>
+      <div class="hire-box" id="hire">
+        <b>Hiring for a role?</b>
+        <p>I am open to full-time and remote positions.</p>
+        <a class="btn" href={profile.cv} download>Download my CV <Fragment set:html={ui.download} /></a>
+      </div>
+    </div>
+    <form class="brief" id="brief" data-wa={profile.whatsapp}>
+      <label class="sr" for="f-name">Your name</label>
+      <input id="f-name" name="name" required autocomplete="name" placeholder="Your name" />
+      <label class="sr" for="f-deadline">Deadline</label>
+      <input id="f-deadline" name="deadline" placeholder="Deadline" />
+      <label class="sr" for="f-type">Project type</label>
+      <select id="f-type" name="type">
+        <option value="">Project type</option>
+        {types.map((t) => <option>{t}</option>)}
+      </select>
+      <label class="sr" for="f-budget">Budget</label>
+      <select id="f-budget" name="budget">
+        <option value="">Budget</option>
+        <option>Under Rp5 juta</option>
+        <option>Rp5 to 10 juta</option>
+        <option>Rp10 to 20 juta</option>
+        <option>Above Rp20 juta</option>
+        <option>Not sure yet</option>
+      </select>
+      <label class="sr full" for="f-details">Project details</label>
+      <textarea id="f-details" class="full" name="details" required placeholder="Project details, the problem you want solved, or how I can help"></textarea>
+      <p class="hint">Sends through WhatsApp.</p>
+      <button class="btn" type="submit">Send brief</button>
+      <div class="sent full" id="brief-sent" hidden>
+        <p><b>Your brief is ready.</b> If WhatsApp did not open, open it here or copy the message and send it yourself.</p>
+        <div class="sent-actions">
+          <a class="btn lime" id="wa-link" href="#" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+          <button class="btn ghost" type="button" id="copy-brief">Copy message</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+<script is:inline>
+  (() => {
+    const f = document.getElementById('brief');
+    const panel = document.getElementById('brief-sent');
+    const link = document.getElementById('wa-link');
+    const copyBtn = document.getElementById('copy-brief');
+    let msg = '';
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = new FormData(f);
+      msg = ['Halo Bayu, aku mau diskusi project.', '', 'Nama: ' + d.get('name'), 'Jenis project: ' + (d.get('type') || '-'),
+        'Budget: ' + (d.get('budget') || '-'), 'Deadline: ' + (d.get('deadline') || '-'), '', 'Kebutuhan:', d.get('details')].join('\n');
+      link.href = 'https://wa.me/' + f.dataset.wa + '?text=' + encodeURIComponent(msg);
+      panel.hidden = false;
+      link.click();
+    });
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(msg);
+        copyBtn.textContent = 'Copied';
+      } catch (err) {
+        copyBtn.textContent = 'Copy failed, select the text manually';
+      }
+    });
+  })();
+</script>
