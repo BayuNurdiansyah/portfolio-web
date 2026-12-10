@@ -10,28 +10,30 @@ const initials = (n: string) => n.replace(/[^A-Za-z0-9 ]/g, '').split(' ').map((
       <p>Tools I work with</p>
       <h2>Skills and tech stack</h2>
     </div>
-    <div class="bento">
+    <div class="skills">
       {groups.map((g) => (
-        <article class:list={['bento-card', `c-${g.color}`, { wide: g.wide }]}>
-          <header class="bento-head">
-            <i aria-hidden="true"></i>
-            <div><h3>{g.group}</h3><p>{g.note}</p></div>
-            <span class="count">{g.items.length}</span>
-          </header>
-          <ul class="pills">
+        <div class:list={['skill-row', `c-${g.color}`]}>
+          <div class="skill-label">
+            <h3><i aria-hidden="true"></i>{g.group}</h3>
+            <p>{g.note}</p>
+          </div>
+          <ul class="skill-items">
             {g.items.map((it) => (
-              <li class="pill">
-                {it.svg ? <span class="pill-ico" set:html={it.svg}></span> : <span class="pill-ico mono" aria-hidden="true">{initials(it.name)}</span>}
+              <li>
+                {it.svg ? <span class="skill-ico" set:html={it.svg}></span> : <span class="skill-ico mono" aria-hidden="true">{initials(it.name)}</span>}
                 <span>{it.name}</span>
               </li>
             ))}
           </ul>
-        </article>
+        </div>
       ))}
-    </div>
-    <div class="concepts">
-      <b>Concepts I apply</b>
-      <ul>{concepts.map((c) => <li>{c}</li>)}</ul>
+      <div class="skill-row c-yellow">
+        <div class="skill-label">
+          <h3><i aria-hidden="true"></i>Concepts</h3>
+          <p>How I shape systems</p>
+        </div>
+        <ul class="concept-list">{concepts.map((c) => <li>{c}</li>)}</ul>
+      </div>
     </div>
   </div>
 </section>

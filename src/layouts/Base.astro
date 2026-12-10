@@ -18,8 +18,45 @@ const title = `${profile.fullName} | ${profile.role}`;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" />
     <script is:inline>
+      document.documentElement.classList.add('js');
       try { const t = localStorage.getItem('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
     </script>
   </head>
-  <body><slot /></body>
+  <body><slot />
+    <script is:inline>
+      (() => {
+        const groups = [
+          ['.head', 0], ['.service', 0.08], ['.process li', 0.07], ['.fact', 0.08], ['.years li', 0.07],
+          ['.stop', 0.1], ['.client', 0.08], ['.pipe', 0.06], ['.ai-card', 0.1], ['.project', 0.08],
+          ['.skill-row', 0.06], ['.skill-items li', 0.03], ['.concept-list li', 0.025], ['.contact-info', 0], ['.brief', 0.1], ['.arch', 0],
+        ];
+        const els = [];
+        groups.forEach(([sel, step]) => {
+          const byParent = new Map();
+          document.querySelectorAll(sel).forEach((el) => {
+            const k = el.parentElement;
+            const i = byParent.get(k) || 0;
+            byParent.set(k, i + 1);
+            el.classList.add('rv');
+            el.style.setProperty('--d', Math.min(i * step, 0.6).toFixed(2) + 's');
+            els.push(el);
+          });
+        });
+        document.querySelectorAll('.hero > div:first-child > *, .portrait').forEach((el, i) => {
+          el.classList.add('hero-in');
+          el.style.setProperty('--d', (0.1 + i * 0.12).toFixed(2) + 's');
+        });
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          els.forEach((el) => el.classList.add('in'));
+          return;
+        }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        els.forEach((el) => io.observe(el));
+      })();
+    </script>
+  </body>
 </html>
