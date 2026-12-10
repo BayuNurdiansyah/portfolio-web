@@ -21,7 +21,7 @@ export const stack: Group[] = [
   ]},
   { group: 'DevOps and cloud', note: 'Shipping and keeping it running', color: 'lime', wide: true, items: [
     { name: 'GitLab CI/CD', icon: 'gitlab' }, { name: 'Docker', icon: 'docker' }, { name: 'Nginx', icon: 'nginx' },
-    { name: 'Ubuntu', icon: 'ubuntu' }, { name: 'aaPanel' }, { name: 'cPanel', icon: 'cpanel' },
+    { name: 'Ubuntu', icon: 'ubuntu' }, { name: 'aaPanel', icon: 'file:aapanel' }, { name: 'cPanel', icon: 'cpanel' },
     { name: 'Cloudflare', icon: 'cloudflare' }, { name: "Let's Encrypt SSL", icon: 'si:letsencrypt' }, { name: 'AWS', icon: 'amazonwebservices' },
     { name: 'Git', icon: 'git' }, { name: 'GitHub', icon: 'github' },
   ]},
