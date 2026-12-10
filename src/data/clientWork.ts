@@ -29,10 +29,9 @@ export const clientWork: ClientProject[] = [
       'Nine reports in PDF and Excel, room inventory cards and disposal minutes',
     ],
     stack: ['Laravel 12', 'Blade', 'Tailwind CSS', 'MySQL', 'Chart.js'],
-    demo: 'https://sarpras.example.com', // TODO: ganti dengan link demo kamu
+    demo: 'https://e-sarpras-dev.hafter.my.id/',
     accounts: [
-      { role: 'Admin', login: 'admin@demo.test / demo1234' },
-      { role: 'Staff', login: 'staff@demo.test / demo1234' },
+      { role: 'Admin', login: 'admin@gmail.com / admin123' },
     ],
   },
   {
@@ -54,6 +53,22 @@ export const clientWork: ClientProject[] = [
       { role: 'Admin', login: 'admin@demo.test / demo1234' },
       { role: 'Business owner', login: 'pelaku@demo.test / demo1234' },
     ],
+  },
+  {
+    name: 'AI text detector',
+    color: 'yellow',
+    kind: 'Machine learning',
+    client: 'Research project on AI-written English text',
+    problem:
+      'The first model (Random Forest on stylometric features) stalled at 89% accuracy and kept flagging genuine human writing as AI.',
+    built: [
+      'Rebuilt the pipeline in Google Colab with word and character TF-IDF plus fast stylometric features',
+      'Added GPT-2 perplexity and burstiness features, the same idea GPTZero uses',
+      'Compared several models with cross-validation and tuned the threshold to keep false positives low',
+      'Reached 97.9% accuracy at a 1.1% false-positive rate, and cut false positives on unseen topics from 17% to 6.5%',
+    ],
+    stack: ['Python', 'scikit-learn', 'pandas', 'GPT-2', 'Google Colab'],
+    note: 'Delivered as a Colab notebook and a .pkl model, so there is no web demo.',
   },
   {
     name: 'Digital store bot',
@@ -86,5 +101,21 @@ export const clientWork: ClientProject[] = [
     ],
     stack: ['Laravel', 'Queues and scheduler', 'Fonnte API'],
     note: 'Client codebase, so this is shown as a case study.',
+  },
+  {
+    name: 'Alpha testing',
+    color: 'purple',
+    kind: 'QA',
+    client: 'Research web app with AI-driven simulations',
+    problem:
+      'Before a pilot with real students, the team needed proof that every feature worked for every role, measured against a formal test instrument.',
+    built: [
+      'Test plan and test cases mapped to the instrument, covering student, lecturer and admin accounts',
+      'Functional, role access, validation and cross-browser checks, including AI simulation sessions',
+      'Bug reports with reproduction steps, expected and actual results, severity and screenshots',
+      'Retests after fixes and a coverage summary against the pilot-readiness criteria',
+    ],
+    stack: ['Manual QA', 'Black-box testing', 'Chrome DevTools'],
+    note: 'Internal research app, so this is shown as a case study.',
   },
 ];

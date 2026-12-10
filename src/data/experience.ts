@@ -9,17 +9,35 @@ export type Stop = {
 export const journey: Stop[] = [
   {
     when: 'Jan 2026 - Present',
-    title: 'Web Developer',
-    org: 'PT. Umat Mandiri Berkemajuan',
+    title: 'Full-Stack Developer',
+    org: 'PT. Umat Mandiri Berkemajuan (UMB Techno Creative)',
     color: 'purple',
     kind: 'job',
     points: [
-      'Develop, enhance and maintain university platforms, including academic information systems, HR management and campus payroll.',
-      'Manage end-to-end deployment, pushing code updates and system upgrades to client servers with minimal disruption.',
-      'Analyze client requirements and turn complex campus operations into reliable custom features.',
-      'Maintain legacy systems with the team while migrating them to Laravel and React.',
+      'Rewrote 5 core university platforms (academic management, outcome-based curriculum, lecturer portal, student portal and finance) from classic ASP to Laravel 13 with React, reverse-engineering undocumented business rules and migrating module by module while the systems stayed live.',
+      'Delivered academic modules end to end (thesis management, graduation processing, diploma and transcript generation, SKPI), from database design to production deployment.',
+      'Built a reporting dashboard with ApexCharts, DataTables and Laravel Excel, replacing manual report compilation for academic staff.',
+      'Built GitLab Runner CI/CD pipelines with zero-downtime releases (symlinked releases, automated migrations, one-step rollback), cutting deploy time from 20 minutes to 2.',
+      'Traced PHP-FPM overload on production VPS environments to OPcache being disabled across PHP versions, cutting average response time from about 2s to under 200ms.',
+      'Audited 9 production apps that had never been version-controlled and brought them under Git; manage 7 client sites on aaPanel and Ubuntu (Nginx, multi-PHP, Docker, MySQL).',
+      'Maintain HR, payroll, admissions and asset management systems across 5+ Muhammadiyah institutions, and developed Go backend services for an internal AI-related project.',
+      'Designed a multi-agent AI development workflow in Claude Code (planner, implementer, QA and independent reviewer agents) with model routing, per-project rule files and guardrails, used for daily bugfix and feature work.',
     ],
-    tags: ['Laravel', 'React', 'MySQL', 'Linux servers', 'Git'],
+    tags: ['Laravel 13', 'React', 'Go', 'GitLab CI/CD', 'Docker', 'Nginx', 'MySQL'],
+  },
+  {
+    when: 'Oct 2026 - Present',
+    title: 'Freelance Developer',
+    org: 'Remote, web systems, bots, machine learning and QA',
+    color: 'green',
+    kind: 'job',
+    points: [
+      'Built a school facilities inventory system with QR labels and camera scanning, approval flows, depreciation and nine PDF/Excel reports.',
+      'Built a creative economy directory platform with a business owner portal, admin verification and event listings.',
+      'Rebuilt an AI-generated text detector in Python, raising accuracy from 89% to 97.9% at a 1.1% false-positive rate.',
+      'Built a Telegram store bot with Midtrans payments, fixed a WhatsApp scheduler, and ran alpha testing for a research web app.',
+    ],
+    tags: ['Laravel', 'Python', 'scikit-learn', 'Telegram Bot API', 'Midtrans', 'QA'],
   },
   {
     when: 'Completed Jan 2026',
@@ -28,7 +46,7 @@ export const journey: Stop[] = [
     color: 'lime',
     kind: 'learning',
     points: [
-      'Cloud fundamentals program covering Linux, networking, security and core AWS services such as EC2, S3, IAM and RDS.',
+      'Intensive, full-time cloud program covering Linux, Python, networking, security and relational databases, with hands-on work on EC2, S3, IAM, VPC and RDS.',
     ],
     tags: ['AWS', 'Linux', 'Networking'],
   },
@@ -44,31 +62,27 @@ export const journey: Stop[] = [
         title: 'Intern',
         when: 'Jun 2022 - Jun 2023',
         points: [
-          'Helped build HR web applications, including the daily work report (LHK Pekerja) system and changes to barcode-based attendance.',
-          'Learned PHP fundamentals, MVC architecture and framework basics under team supervision.',
-          'Worked hands-on with PostgreSQL, MySQL and Oracle for data management and reporting.',
-          'Learned how ERP ties HR, accounting and operations together, and used Git day to day.',
+          'Assisted in developing HR applications, including a daily work report (LHK) system and barcode-based attendance enhancements.',
+          'Worked with PHP MVC frameworks, Git, PostgreSQL, MySQL and Oracle Database under team supervision.',
         ],
       },
       {
         title: 'Junior Web Developer',
         when: 'Jun 2023 - Jan 2024',
         points: [
-          'Built and maintained HR applications for employee leave, overtime, catering and work accident (CAR) monitoring.',
-          'Shipped features for data input, monitoring, reporting and approval workflows used in daily HR operations.',
-          'Handled database updates and maintenance requests from internal departments.',
-          'Fixed bugs and optimized internal systems for stability and performance.',
+          'Developed HR web applications for employee leave, overtime, catering and work accident (CAR) monitoring, including data input, reporting and approval workflows.',
+          'Handled database updates, maintenance requests and bug fixing for internal departments to keep systems stable.',
         ],
       },
       {
         title: 'Middle Web Developer',
         when: 'Jan 2024 - Aug 2025',
         points: [
-          'Developed and maintained standardized internal applications for HR and accounting.',
-          'Designed and enforced UI/UX and system standards so apps looked and behaved consistently across departments.',
-          'Built staff payroll calculation and internal goods and services ordering, frontend and backend.',
-          'Worked with system analysts and end users to turn business needs into technical solutions.',
-          'Implemented PHP cron automation and improved architecture, workflows and performance from user feedback.',
+          'Developed and maintained internal ERP web applications for HR and Accounting, including staff payroll calculation and internal goods and services ordering, across frontend and backend.',
+          'Built multi-level approval workflows and PHP cron automation, improving architecture and performance based on user feedback.',
+          'Designed and enforced UI/UX and system standards to keep applications consistent across departments.',
+          'Collaborated with system analysts and end users to translate business requirements into technical solutions.',
+          'Mentored 3 to 5 interns through development standards and code review.',
         ],
       },
     ],
@@ -77,8 +91,8 @@ export const journey: Stop[] = [
 ];
 
 export const milestones = [
-  { year: '2026', text: 'Completed the AWS re/Start program (Batch 13), covering Linux, networking, security and core AWS services.' },
+  { year: '2026', text: 'Completed AWS re/Start (Batch 13), joined UMB Techno Creative as a full-stack developer, and started taking freelance projects.' },
   { year: '2024', text: 'Started a Bachelor of Informatics at Universitas Mercu Buana Yogyakarta, studying alongside full-time work.' },
-  { year: '2022', text: 'Won 1st place at LKS Cyber Security (Klaten regency level) and started my first role as a web developer intern.' },
+  { year: '2022', text: 'Won 1st place at LKS Cyber Security (Klaten regency), securing MikroTik networks, and started my first role as a web developer intern.' },
   { year: '2019', text: 'Began System Informatics, Network and Application at SMK Negeri 2 Klaten.' },
 ];

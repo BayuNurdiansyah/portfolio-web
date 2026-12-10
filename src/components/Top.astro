@@ -3,8 +3,8 @@ import { profile } from '../data/profile';
 import { ui } from '../lib/ui';
 const items = Array.from({ length: 12 });
 const links = [
-  ['#services', 'Services'], ['#about', 'About'], ['#experience', 'Experience'],
-  ['#client-work', 'Client work'], ['#projects', 'Projects'], ['#stack', 'Skills'],
+  ['#services', 'Services'], ['#experience', 'Experience'],
+  ['#client-work', 'Client work'], ['#ai-workflow', 'AI workflow'], ['#projects', 'Projects'], ['#stack', 'Skills'],
 ];
 ---
 <div class="top">
@@ -29,6 +29,7 @@ const links = [
     </div>
   </header>
   <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" hidden>
+    <a href="#about">About</a>
     {links.map(([href, label]) => <a href={href}>{label}</a>)}
     <a href="#contact">Contact</a>
   </nav>

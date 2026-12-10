@@ -29,7 +29,7 @@ export const projects: Project[] = [
   {
     name: 'Go Potensia',
     color: 'green',
-    status: 'early',
+    status: 'building',
     context: 'Personal, built with a partner',
     summary:
       'Tutoring marketplace that connects parents looking for a tutor with teachers and mentors offering lessons. I designed and wrote the backend API in Go, while my partner builds the frontend.',
@@ -51,8 +51,8 @@ export const projects: Project[] = [
     status: 'case-study',
     context: 'PT. Umat Mandiri Berkemajuan',
     summary:
-      'Academic records, lecturer and student portals, admissions, HR and campus payroll for universities. Client systems, so there is no public demo.',
-    stack: ['Laravel', 'React', 'MySQL'],
+      'Five university platforms (academic management, outcome-based curriculum, lecturer portal, student portal and finance) rewritten from classic ASP to Laravel 13 and React while they stayed live, shipped through zero-downtime GitLab CI/CD. Client systems, so there is no public demo.',
+    stack: ['Laravel 13', 'React', 'MySQL', 'GitLab CI/CD'],
   },
   {
     name: 'Manufacturing ERP',
@@ -61,6 +61,6 @@ export const projects: Project[] = [
     context: 'CV Karya Hidup Sentosa',
     summary:
       'Internal ERP covering payroll, leave, overtime, catering, ordering and work accident reporting, with approval chains several levels deep. Internal system, so there is no public demo.',
-    stack: ['Laravel', 'PHP', 'MySQL', 'Oracle'],
+    stack: ['PHP', 'MySQL', 'PostgreSQL', 'Oracle'],
   },
 ];

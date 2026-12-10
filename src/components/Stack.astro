@@ -1,19 +1,37 @@
 ---
-import { stack } from '../data/stack';
+import { stack, concepts } from '../data/stack';
 import { brandIcon } from '../lib/icons';
+const groups = stack.map((g) => ({ ...g, items: g.items.map((it) => ({ ...it, svg: it.icon ? brandIcon(it.icon) : '' })) }));
+const initials = (n: string) => n.replace(/[^A-Za-z0-9 ]/g, '').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 ---
 <section class="band section white" id="stack">
   <div class="wrap">
-    <div class="head"><p>Tools I work with</p><h2>Skills and tech stack</h2></div>
-    {stack.map((g) => (
-      <div class:list={['stack-group', `c-${g.color}`]}>
-        <h3><i aria-hidden="true"></i>{g.group}</h3>
-        <ul class="tiles">
-          {g.items.map((it) => (
-            <li class="tile"><span class="logo" set:html={brandIcon(it.icon)}></span><span>{it.name}</span></li>
-          ))}
-        </ul>
-      </div>
-    ))}
+    <div class="head">
+      <p>Tools I work with</p>
+      <h2>Skills and tech stack</h2>
+    </div>
+    <div class="bento">
+      {groups.map((g) => (
+        <article class:list={['bento-card', `c-${g.color}`, { wide: g.wide }]}>
+          <header class="bento-head">
+            <i aria-hidden="true"></i>
+            <div><h3>{g.group}</h3><p>{g.note}</p></div>
+            <span class="count">{g.items.length}</span>
+          </header>
+          <ul class="pills">
+            {g.items.map((it) => (
+              <li class="pill">
+                {it.svg ? <span class="pill-ico" set:html={it.svg}></span> : <span class="pill-ico mono" aria-hidden="true">{initials(it.name)}</span>}
+                <span>{it.name}</span>
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <div class="concepts">
+      <b>Concepts I apply</b>
+      <ul>{concepts.map((c) => <li>{c}</li>)}</ul>
+    </div>
   </div>
 </section>

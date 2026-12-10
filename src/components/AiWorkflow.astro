@@ -1,0 +1,53 @@
+---
+import { steps, agents, sizes, setup } from '../data/aiWorkflow';
+const whoColor: Record<string, string> = { Me: 'yellow', Explorer: 'lime', Planner: 'purple', Builders: 'green', QA: 'yellow', Reviewer: 'pink' };
+---
+<section class="band section" id="ai-workflow">
+  <div class="wrap">
+    <div class="head">
+      <p>How I ship faster</p>
+      <h2>AI agents, split by role</h2>
+      <p class="lead">In Claude Code I split work across specialised agents, the way a small dev team splits it: one finds the code, one plans, others build, one tests and one reviews. Each agent gets the model its job needs. Big tasks get the whole team, with builders running in parallel when speed matters; small fixes stay with one agent. Every change still ends with my review.</p>
+    </div>
+
+    <ol class="pipeline" aria-label="Workflow from task to release">
+      {steps.map((s) => (
+        <li class:list={['pipe', `c-${whoColor[s.who] ?? 'lime'}`]}>
+          <span class="pipe-who">{s.who}</span>
+          <b>{s.title}</b>
+          <span class="pipe-text">{s.text}</span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="ai-grid">
+      <div class="ai-card">
+        <h3>The team</h3>
+        <ul class="agents">
+          {agents.map((a) => (
+            <li class={`c-${a.color}`}>
+              <div class="agent-top"><b>{a.name}</b><span class="model">{a.model}</span></div>
+              <span>{a.why}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="ai-side">
+        <div class="ai-card">
+          <h3>Task size decides the team</h3>
+          <ul class="sizes">
+            {sizes.map((z) => (
+              <li><span class="size-badge">{z.size}</span><div><b>{z.label}</b><span>{z.flow}</span></div></li>
+            ))}
+          </ul>
+        </div>
+        <div class="ai-card">
+          <h3>How I set it up</h3>
+          <ul class="setup">
+            {setup.map((x) => <li><b>{x.title}</b><span>{x.text}</span></li>)}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
