@@ -35,8 +35,7 @@ export function brandIcon(key: string, color?: string): string {
   }
   svg = svg.replace(/<\?xml[^>]*>/, '').replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<title>[\s\S]*?<\/title>/g, '')
-    .replace(/\s(width|height)="[^"]*"/g, '')
-    .replace(/\sstyle="[^"]*"/, '')
+    .replace(/<svg[^>]*>/, (tag) => tag.replace(/\s(width|height|style)="[^"]*"/g, ''))
     .replace('<svg', '<svg aria-hidden="true" focusable="false"');
   return scopeIds(svg, `i-${key.replace(/[^a-z0-9]/gi, '')}${color ? 'c' : ''}`);
 }

@@ -8,7 +8,7 @@ export const stack: Group[] = [
   { group: 'Backend', note: 'Where I spend most of my day', color: 'pink', wide: true, items: [
     { name: 'PHP', icon: 'php' }, { name: 'Laravel', icon: 'laravel' }, { name: 'Go', icon: 'go' },
     { name: 'Node.js', icon: 'nodejs' }, { name: 'CodeIgniter', icon: 'codeigniter' },
-    { name: 'REST APIs', icon: 'si:postman' }, { name: 'Telegram Bot API', icon: 'si:telegram' }, { name: 'Midtrans' }, { name: 'Rust', icon: 'rust' },
+    { name: 'REST APIs', icon: 'si:postman' }, { name: 'Telegram Bot API', icon: 'si:telegram' }, { name: 'Midtrans', icon: 'file:midtrans' }, { name: 'Rust', icon: 'rust' },
   ]},
   { group: 'Frontend', note: 'Interfaces people use daily', color: 'purple', items: [
     { name: 'React', icon: 'react' }, { name: 'TypeScript', icon: 'typescript' }, { name: 'JavaScript', icon: 'javascript' },
