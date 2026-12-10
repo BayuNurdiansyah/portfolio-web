@@ -8,7 +8,7 @@ export const devices = [
     os: 'CachyOS',
     screenshot: '',
     tags: [
-      { name: 'CachyOS', icon: '' },
+      { name: 'CachyOS', icon: 'file:cachyos' },
       { name: 'Wayland', icon: 'si:wayland' },
       { name: 'Serpantinum shell', icon: 'si:github', href: 'https://github.com/ilyamiro/serpantinum' },
     ] as Tool[],

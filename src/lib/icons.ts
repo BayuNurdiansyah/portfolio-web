@@ -18,7 +18,9 @@ function scopeIds(svg: string, prefix: string) {
 
 export function brandIcon(key: string, color?: string): string {
   let svg = '';
-  if (key.startsWith('lh:')) {
+  if (key.startsWith('file:')) {
+    svg = fs.readFileSync(path.resolve(process.cwd(), 'src/assets/icons', `${key.slice(5)}.svg`), 'utf8');
+  } else if (key.startsWith('lh:')) {
     svg = fs.readFileSync(path.join(nm, '@lobehub/icons-static-svg/icons', `${key.slice(3)}.svg`), 'utf8');
   } else if (key.startsWith('si:')) {
     const n = key.slice(3);
