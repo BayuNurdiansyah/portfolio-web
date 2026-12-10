@@ -25,4 +25,5 @@ export const profile = {
   ],
   marquee: "Got a project in mind? Let's talk",
   freelanceTag: 'Available for freelance',
+  remoteTag: 'Open to remote roles worldwide',
 };

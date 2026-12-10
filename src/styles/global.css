@@ -409,3 +409,35 @@ html.js .hero-in { opacity: 0; transform: translateY(16px); animation: rise .9s 
 @media (prefers-reduced-motion: reduce) {
   html.js .rv, html.js .hero-in { opacity: 1 !important; transform: none !important; }
 }
+
+/* remote pill */
+.remote-pill { display: inline-flex; align-items: center; gap: 0.55rem; margin: 0 0 1.1rem; padding: 0.3rem 0.85rem; background: var(--green); color: #141414; border: var(--line); border-radius: 999px; font-weight: 500; font-size: 0.95rem; box-shadow: 3px 3px 0 var(--ink); }
+.remote-pill .dot { width: 9px; height: 9px; border-radius: 50%; background: #141414; animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+
+/* setup */
+.setup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; }
+.device .screen { aspect-ratio: 16 / 9; border-bottom: var(--line); background: var(--c); overflow: hidden; }
+.device .screen img { width: 100%; height: 100%; object-fit: cover; }
+.screen-mock { height: 100%; display: flex; flex-direction: column; padding: 0.9rem; gap: 0.7rem; }
+.mock-bar { display: flex; align-items: center; gap: 0.35rem; background: #141414; color: #f3f0e8; border-radius: 6px; padding: 0.35rem 0.6rem; font-size: 0.8rem; }
+.mock-bar span { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--c) 80%, #fff); }
+.mock-bar b { margin-left: auto; font-weight: 600; }
+.mock-body { flex: 1; display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.7rem; }
+.mock-win { background: color-mix(in srgb, #fff 78%, var(--c)); border: 2px solid #141414; border-radius: 6px; padding: 0.7rem; display: grid; align-content: start; gap: 0.45rem; box-shadow: 3px 3px 0 #141414; }
+.mock-win i { height: 7px; border-radius: 4px; background: color-mix(in srgb, #141414 22%, transparent); }
+.mock-win i:nth-child(2) { width: 70%; } .mock-win i:nth-child(3) { width: 45%; }
+.w2 { margin-top: 1.2rem; }
+.device .card-body { display: flex; flex-direction: column; gap: 0.9rem; }
+.device-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; }
+.device-top h3 { margin: 0; font-size: 1.3rem; font-weight: 600; }
+.device-top span { color: var(--muted); font-size: 0.92rem; }
+.device p { margin: 0; color: var(--muted); }
+.os-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.7rem 1.2rem; }
+.os-tags li { display: flex; align-items: center; gap: 0.55rem; font-size: 0.95rem; }
+.os-tags a { display: inline-flex; align-items: center; gap: 0.3rem; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.os-tags a svg, .bridge a svg { width: 14px; height: 14px; }
+.bridge { margin: 1.75rem 0 0; color: var(--muted); max-width: 70ch; }
+.bridge a { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--text); font-weight: 500; text-underline-offset: 3px; }
+@media (max-width: 760px) { .setup-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .remote-pill { font-size: 0.88rem; } }

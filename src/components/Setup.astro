@@ -1,0 +1,48 @@
+---
+import { devices, bridge } from '../data/setup';
+import { brandIcon } from '../lib/icons';
+import { ui } from '../lib/ui';
+const items = devices.map((d) => ({ ...d, tags: d.tags.map((t) => ({ ...t, svg: t.icon ? brandIcon(t.icon) : '' })) }));
+const initials = (n: string) => n.replace(/[^A-Za-z ]/g, '').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase();
+---
+<section class="band section" id="setup">
+  <div class="wrap">
+    <div class="head">
+      <p>My daily drivers</p>
+      <h2>Where I work every day</h2>
+      <p class="lead">I live on Linux. The tools you see in my projects run on these two machines.</p>
+    </div>
+    <div class="setup-grid">
+      {items.map((d) => (
+        <article class:list={['card', 'device', `c-${d.color}`]}>
+          <div class="screen">
+            {d.screenshot ? (
+              <img src={d.screenshot} alt={`${d.name} desktop running ${d.os}`} loading="lazy" />
+            ) : (
+              <div class="screen-mock" aria-hidden="true">
+                <div class="mock-bar"><span></span><span></span><span></span><b>{d.os}</b></div>
+                <div class="mock-body">
+                  <div class="mock-win w1"><i></i><i></i><i></i></div>
+                  <div class="mock-win w2"><i></i><i></i></div>
+                </div>
+              </div>
+            )}
+          </div>
+          <div class="card-body">
+            <div class="device-top"><h3>{d.name}</h3><span>{d.role}</span></div>
+            <p>{d.note}</p>
+            <ul class="os-tags">
+              {d.tags.map((t) => (
+                <li>
+                  {t.svg ? <span class="skill-ico" set:html={t.svg}></span> : <span class="skill-ico mono" aria-hidden="true">{initials(t.name)}</span>}
+                  {t.href ? <a href={t.href} target="_blank" rel="noopener">{t.name}<Fragment set:html={ui.arrow} /></a> : <span>{t.name}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+    <p class="bridge">{bridge.text} <a href={bridge.href} target="_blank" rel="noopener">See Lintas<Fragment set:html={ui.arrow} /></a></p>
+  </div>
+</section>

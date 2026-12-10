@@ -10,7 +10,7 @@ const links = [
 <div class="top">
   <a class="marquee" href="#contact" aria-label={profile.marquee}>
     <div class="marquee-track" aria-hidden="true">
-      {items.map(() => <span><Fragment set:html={ui.mail} />{profile.marquee}</span>)}
+      {items.map((_, i) => <span><Fragment set:html={ui.mail} />{i % 2 ? profile.remoteTag : profile.marquee}</span>)}
     </div>
   </a>
   <header class="nav">
